@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAFE-MolGen | Molecule Viewer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="/">SAFE-MolGen Molecule Viewer</a></h1>
+    <nav>
+      <a href="/">Analyzer</a>
+      <a href="/history">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <label for="smiles-input">Enter SMILES</label>
+      <div class="input-row">
+        <input type="text" id="smiles-input" placeholder="e.g. CC(=O)Oc1ccccc1C(=O)O" />
+        <button id="analyze-btn">Analyze</button>
+      </div>
+      <p class="hint">Reference extractant: <strong>{{ reference_name }}</strong> (Tanimoto computed vs. this molecule)</p>
+    </section>
+
+    <section class="result-section" id="result-section" style="display:none;">
+      <p class="result-smiles">SMILES: <code id="result-smiles-text"></code></p>
+      <div class="result-grid">
+        <div class="mol-image-box">
+          <img id="mol-image" src="" alt="Molecule structure" />
+        </div>
+        <div class="props-box">
+          <h2>Properties</h2>
+          <table class="props-table">
+            <tr><th>Property</th><th>Value</th></tr>
+            <tr><td>MW (g/mol)</td><td id="prop-mw">—</td></tr>
+            <tr><td>logP</td><td id="prop-logp">—</td></tr>
+            <tr><td>HBD</td><td id="prop-hbd">—</td></tr>
+            <tr><td>HBA</td><td id="prop-hba">—</td></tr>
+            <tr><td>SA Score</td><td id="prop-sa">—</td></tr>
+            <tr><td>Tanimoto vs. {{ reference_name }}</td><td id="prop-tanimoto">—</td></tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="error-section" id="error-section" style="display:none;">
+      <p id="error-msg"></p>
+    </section>
+  </main>
+
+  <script>
+    async function runAnalysis(smiles) {
+      document.getElementById("result-section").style.display = "none";
+      document.getElementById("error-section").style.display = "none";
+      document.getElementById("analyze-btn").textContent = "Analyzing...";
+
+      const formData = new FormData();
+      formData.append("smiles", smiles);
+
+      try {
+        const res = await fetch("/analyze", { method: "POST", body: formData });
+        const data = await res.json();
+
+        if (data.error) {
+          document.getElementById("error-msg").textContent = data.error;
+          document.getElementById("error-section").style.display = "block";
+        } else {
+          document.getElementById("smiles-input").value = "";
+          document.getElementById("result-smiles-text").textContent = smiles;
+          document.getElementById("mol-image").src = "data:image/png;base64," + data.image;
+          document.getElementById("prop-mw").textContent = data.mw;
+          document.getElementById("prop-logp").textContent = data.logp;
+          document.getElementById("prop-hbd").textContent = data.hbd;
+          document.getElementById("prop-hba").textContent = data.hba;
+          document.getElementById("prop-sa").textContent = data.sa_score;
+          document.getElementById("prop-tanimoto").textContent = data.tanimoto;
+          document.getElementById("result-section").style.display = "block";
+        }
+      } catch (e) {
+        document.getElementById("error-msg").textContent = "Server error. Please try again.";
+        document.getElementById("error-section").style.display = "block";
+      } finally {
+        document.getElementById("analyze-btn").textContent = "Analyze";
+      }
+    }
+
+    document.getElementById("analyze-btn").addEventListener("click", () => {
+      const smiles = document.getElementById("smiles-input").value.trim();
+      if (smiles) runAnalysis(smiles);
+    });
+
+    document.getElementById("smiles-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("analyze-btn").click();
+    });
+
+    // Auto-run if SMILES passed via URL (from history page)
+    const params = new URLSearchParams(window.location.search);
+    const smiles = params.get("smiles");
+    if (smiles) {
+      document.getElementById("smiles-input").value = smiles;
+      runAnalysis(smiles);
+    }
+  </script>
+</body>
+</html>

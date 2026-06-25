@@ -1,0 +1,287 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  min-height: 100vh;
+}
+
+header {
+  background: #1a3a5c;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+header h1 a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a {
+  color: #a8c8f0;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+}
+
+nav a:hover {
+  color: white;
+}
+
+main {
+  max-width: 860px;
+  margin: 2.5rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Input section */
+.input-section {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+}
+
+.input-section label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #1a3a5c;
+}
+
+.input-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #ccd5df;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  font-family: monospace;
+}
+
+.input-row input:focus {
+  outline: none;
+  border-color: #1a3a5c;
+}
+
+.input-row button {
+  padding: 0.6rem 1.4rem;
+  background: #1a3a5c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.input-row button:hover {
+  background: #245080;
+}
+
+.hint {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+/* Result section */
+.result-section {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+}
+
+.result-grid {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.mol-image-box img {
+  width: 300px;
+  height: 300px;
+  border: 1px solid #e0e6ed;
+  border-radius: 6px;
+  background: #fafafa;
+}
+
+.props-box {
+  flex: 1;
+  min-width: 220px;
+}
+
+.props-box h2 {
+  font-size: 1rem;
+  color: #1a3a5c;
+  margin-bottom: 0.75rem;
+}
+
+.props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.props-table th,
+.props-table td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e8edf2;
+  text-align: left;
+}
+
+.props-table th {
+  background: #f0f4f8;
+  font-weight: 600;
+  color: #1a3a5c;
+}
+
+.props-table tr:hover td {
+  background: #f7f9fb;
+}
+
+/* Error section */
+.error-section {
+  background: #fff3f3;
+  border: 1px solid #f5c6c6;
+  border-radius: 6px;
+  padding: 0.9rem 1.2rem;
+  color: #c0392b;
+  font-size: 0.92rem;
+}
+
+/* History page */
+h2 {
+  font-size: 1.1rem;
+  color: #1a3a5c;
+  margin-bottom: 1rem;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.history-table th,
+.history-table td {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #e8edf2;
+  text-align: left;
+}
+
+.history-table th {
+  background: #1a3a5c;
+  color: white;
+  font-weight: 600;
+}
+
+.history-table tr:nth-child(even) td {
+  background: #f7f9fb;
+}
+
+.empty-msg {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.empty-msg a {
+  color: #1a3a5c;
+}
+
+/* Clickable history rows */
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover td {
+  background: #e8f0f8 !important;
+}
+
+/* Full SMILES display in history */
+.smiles-cell {
+  font-family: monospace;
+  font-size: 0.82rem;
+  max-width: 360px;
+  word-break: break-all;
+  white-space: normal;
+}
+
+/* History header with clear button */
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+#clear-btn {
+  padding: 0.4rem 1rem;
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+#clear-btn:hover {
+  background: #a93226;
+}
+
+/* Per-row delete button */
+.delete-btn {
+  padding: 0.2rem 0.5rem;
+  background: transparent;
+  color: #c0392b;
+  border: 1px solid #e0b0b0;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #fdecea;
+}
+
+/* SMILES display above result */
+.result-smiles {
+  font-size: 0.9rem;
+  color: #444;
+  margin-bottom: 1rem;
+  word-break: break-all;
+}
+ 
+.result-smiles code {
+  background: #f0f4f8;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: monospace;
+  color: #1a3a5c;
+}

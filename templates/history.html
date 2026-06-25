@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SAFE-MolGen | History</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1><a href="/">SAFE-MolGen Molecule Viewer</a></h1>
+    <nav>
+      <a href="/">Analyzer</a>
+      <a href="/history">History</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="history-header">
+      <h2>Analysis History</h2>
+      <button id="clear-btn" onclick="clearHistory()">Clear All</button>
+    </div>
+    <p class="hint" style="margin-bottom: 1rem;">Click any row to re-analyze that molecule.</p>
+    {% if rows %}
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>SMILES</th>
+          <th>MW</th>
+          <th>logP</th>
+          <th>HBD</th>
+          <th>HBA</th>
+          <th>SA Score</th>
+          <th style="width: 120px;">Tanimoto vs. {{ reference_name }}</th>
+          <th>Analyzed At</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="history-tbody">
+        {% for row in rows %}
+        <tr class="clickable-row" data-smiles="{{ row.smiles }}" data-id="{{ row.id }}" title="{{ row.smiles }}">
+          <td class="smiles-cell">{{ row.smiles }}</td>
+          <td>{{ row.mw }}</td>
+          <td>{{ row.logp }}</td>
+          <td>{{ row.hbd }}</td>
+          <td>{{ row.hba }}</td>
+          <td>{{ row.sa_score }}</td>
+          <td>{{ row.tanimoto }}</td>
+          <td>{{ row.created_at }}</td>
+          <td><button class="delete-btn" onclick="deleteRow(event, {{ row.id }})">✕</button></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty-msg" id="empty-msg">No analyses yet. <a href="/">Go analyze a molecule!</a></p>
+    {% endif %}
+  </main>
+
+  <script>
+    document.querySelectorAll(".clickable-row").forEach(row => {
+      row.addEventListener("click", () => {
+        const smiles = row.dataset.smiles;
+        window.location.href = "/?smiles=" + encodeURIComponent(smiles);
+      });
+    });
+
+    async function deleteRow(event, id) {
+      event.stopPropagation(); // row 클릭 이벤트 막기
+      const res = await fetch("/history/" + id, { method: "DELETE" });
+      if (res.ok) {
+        document.querySelector(`tr[data-id="${id}"]`).remove();
+        if (document.querySelectorAll(".clickable-row").length === 0) {
+          location.reload();
+        }
+      }
+    }
+
+    async function clearHistory() {
+      if (!confirm("Clear all history?")) return;
+      const res = await fetch("/history", { method: "DELETE" });
+      if (res.ok) location.reload();
+    }
+  </script>
+</body>
+</html>
